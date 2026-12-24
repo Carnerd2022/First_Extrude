@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Extrude</title>
+<meta name="description" content="Free beginner lessons in Onshape, written by students. Start by making a 3D keychain with your name on it.">
+<meta property="og:title" content="First Extrude">
+<meta property="og:description" content="Free beginner lessons in Onshape, written by students.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M3 12 15 5l12 7v8l-12 7L3 20z' fill='%23cf4f00'/%3E%3Cpath d='M3 12 15 5l12 7-12 7z' fill='%23ff8126'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#4d5470,#b3bbdc);--line:light-dark(#cfd5ea,#343d68);--tint:light-dark(#e9eeff,#1a2247);--blue:light-dark(#1f45d8,#1a37a8);--link:light-dark(#1f45d8,#9db2ff);--part:#ff8126;--side:#cf4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);letter-spacing:-.01em}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
+p{margin:0;max-width:62ch}a{color:var(--link)}svg{display:block;width:100%;height:auto}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1140px)/2),4vw)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--part);color:#1c0d00;font-weight:600;text-decoration:none;border-radius:4px}
+.btn:hover{background:#ff9a4f}:focus-visible{outline:3px solid var(--part);outline-offset:3px}
+[data-page]{display:none}[data-page].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<style>
+header{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:10px;gap:0 24px}
+header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.logo{font-weight:700;font-size:21px;gap:10px}.logo svg{width:30px}
+nav{display:flex;gap:20px;font-weight:500}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+</style>
+<header class="band" style="padding-block:10px">
+  <a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 12 15 5l12 7v8l-12 7L3 20z" fill="#cf4f00"/><path d="M3 12 15 5l12 7-12 7z" fill="#ff8126"/></svg>First Extrude</a>
+  <nav aria-label="Main"><a href="#lessons">Lessons</a><a href="#challenge">Challenge</a><a href="#gallery">Gallery</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<style>
+.hero{background-color:var(--blue);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:28px 28px;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;padding-top:clamp(24px,3vw,44px)}
+.hero p{font-size:19px;margin:16px 0 24px;max-width:38ch}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:8px}
+.try label{font-weight:500;font-size:15px}
+.try input{display:block;width:100%;height:46px;margin-top:4px;font:600 17px Barlow,sans-serif}
+.try input[type=text]{background:#fff;color:#141a33;border:0;border-radius:4px;padding:0 12px}.try input[type=range]{accent-color:var(--part)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.how p{margin:12px 0 22px}
+@media(max-width:760px){.hero,.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-page="home">
+  <section class="band hero">
+    <div>
+      <h1>Learn 3D design by making a keychain</h1>
+      <p>Free beginner lessons in Onshape, written by students. It runs in your browser, so a school Chromebook is fine.</p>
+      <a class="btn" href="#keychain">Start the first lesson</a>
+    </div>
+    <div>
+      <div id="heroPart"></div>
+      <div class="try">
+        <label for="name">Your name<input id="name" type="text" maxlength="9" value="Maya" autocomplete="off" spellcheck="false"></label>
+        <label for="thick">Extrude: <output id="thickOut" for="thick">4 mm</output><input id="thick" type="range" min="0" max="12" step="0.5" value="4"></label>
+      </div>
+    </div>
+  </section>
+  <section class="band how">
+    <div>
+      <h2>Draw it flat, then pull it up</h2>
+      <p>That pull is called an extrude, and it's what the slider does. Drag it to zero and you're back to a flat sketch. Most parts you'll ever model start this way.</p>
+      <a href="#lessons">See all five lessons</a>
+    </div>
+    <div id="howPart"></div>
+  </section>
+</div>
+
+<!-- LESSONS -->
+<style>
+.head p{margin-top:12px;color:var(--soft)}
+#list{list-style:none;margin:32px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+#list p{color:var(--soft);margin-top:4px}#list .soon{color:var(--soft);font-size:15px}
+@media(max-width:620px){#list li{grid-template-columns:104px minmax(0,1fr);gap:6px 18px}#list li>:last-child{grid-column:2;justify-self:start}}
+</style>
+<div data-page="lessons">
+  <section class="band">
+    <div class="head"><h1>Lessons</h1><p>Do them in order. Each one adds a couple of new tools to what you already know.</p></div>
+    <ol id="list"></ol>
+  </section>
+</div>
+
+<!-- KEYCHAIN LESSON -->
+<style>
+.intro{background:var(--blue);color:#fff}.intro a{color:#fff}.intro h1{margin:14px 0 12px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:center;padding-block:36px;border-bottom:1px solid var(--line)}
+.step ol{margin:14px 0 0;padding-left:22px}.step li{margin-bottom:8px}.step li::marker{color:var(--soft);font-weight:600}
+.fig{background:var(--tint);padding:20px;border-radius:4px}
+.note{margin-top:14px;color:var(--soft);font-size:16px}
+kbd{font:600 14px Barlow,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.dim{stroke:var(--link);stroke-width:.25;fill:none}.dimt{fill:var(--link);font:600 3.2px Barlow,sans-serif;text-anchor:middle}.sk{fill:light-dark(#fff,#2a3463);stroke:var(--ink);stroke-width:.45}
+.fix dt{font-weight:600;font-size:18px}.fix dd{margin:4px 0 0}.fix dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px 40px;margin:24px 0 0}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-page="keychain">
+  <section class="band intro">
+    <a href="#lessons">All lessons</a>
+    <h1>Name keychain</h1>
+    <p>You'll sketch a rectangle, extrude it, round the corners and add raised letters. You need a free Onshape account and a mouse if you have one.</p>
+  </section>
+  <div class="band" style="padding-top:0">
+    <section class="step">
+      <div>
+        <h2>Sketch the plate</h2>
+        <ol>
+          <li>In Onshape, click <b>Create</b>, then <b>Document</b>. Call it "Keychain".</li>
+          <li>Click <b>Sketch</b>, then pick the <b>Top</b> plane. Press <kbd>N</kbd> to look straight at it.</li>
+          <li>Press <kbd>G</kbd> for the corner rectangle. Click the origin (the dot in the middle), then click up and to the right.</li>
+          <li>Set the width to <b>60 mm</b> and the height to <b>20 mm</b>. If you miss the boxes, press <kbd>D</kbd> and click an edge to set its size.</li>
+        </ol>
+        <p class="note">On Onshape's free plan your documents are public, so leave your last name and school out of the title.</p>
+      </div>
+      <div class="fig" id="f1"></div>
+    </section>
+    <section class="step">
+      <div>
+        <h2>Add the keyring hole</h2>
+        <ol>
+          <li>Press <kbd>C</kbd> and draw a small circle near the left end.</li>
+          <li>Press <kbd>D</kbd>, click the circle and make it <b>5 mm</b> across.</li>
+          <li>Still using <kbd>D</kbd>, click the circle's center and the left edge. Set <b>6 mm</b>.</li>
+          <li>Do the same with the bottom edge. Set <b>10 mm</b>.</li>
+        </ol>
+        <p class="note">When the lines turn from blue to black, the sketch is fully defined and nothing can slide around by accident.</p>
+      </div>
+      <div class="fig" id="f2"></div>
+    </section>
+    <section class="step">
+      <div>
+        <h2>Extrude it</h2>
+        <ol>
+          <li>Press <kbd>Shift</kbd> + <kbd>E</kbd>. This closes the sketch and opens Extrude.</li>
+          <li>Make sure only the plate is selected, not the inside of the circle.</li>
+          <li>Set the depth to <b>3 mm</b> and click the green check.</li>
+          <li>Hold the right mouse button and drag to look around your first part.</li>
+        </ol>
+      </div>
+      <div class="fig" id="f3"></div>
+    </section>
+    <section class="step">
+      <div>
+        <h2>Round the corners</h2>
+        <ol>
+          <li>Click <b>Fillet</b> in the toolbar.</li>
+          <li>Click the four short vertical edges, one at each corner.</li>
+          <li>Set the radius to <b>5 mm</b> and click the green check.</li>
+        </ol>
+      </div>
+      <div class="fig" id="f4"></div>
+    </section>
+    <section class="step">
+      <div>
+        <h2>Raise your name</h2>
+        <ol>
+          <li>Click <b>Sketch</b>, then click the top face of the keychain. Press <kbd>N</kbd>.</li>
+          <li>Choose the <b>Text</b> tool and drag a box to the right of the hole.</li>
+          <li>Type your name and pick a bold font. Drag a corner until it fits with a little space around it.</li>
+          <li>Press <kbd>Shift</kbd> + <kbd>E</kbd>, choose <b>Add</b>, set the depth to <b>1 mm</b> and click the green check.</li>
+        </ol>
+        <p class="note">Got a 3D printer? Right-click the part in the Parts list, choose Export and pick STL.</p>
+      </div>
+      <div class="fig" id="f5"></div>
+    </section>
+    <section class="fix" style="padding-top:44px">
+      <h2>If something goes wrong</h2>
+      <dl>
+        <div><dt>The hole got filled in</dt><dd>Edit the extrude, and click inside the circle to unselect it.</dd></div>
+        <div><dt>The letters sank into the plate</dt><dd>Edit the second extrude and click the arrow to flip its direction.</dd></div>
+        <div><dt>The fillet turns red</dt><dd>You probably picked a long edge too. Clear the selection and choose just the four short ones.</dd></div>
+      </dl>
+      <p style="margin-top:36px"><a class="btn" href="#challenge">Try the monthly challenge</a></p>
+    </section>
+  </div>
+</div>
+
+<!-- CHALLENGE -->
+<style>
+.chal{background:var(--part);color:#1c0d00;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.chal p{font-size:19px;margin-top:14px;max-width:42ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 56px}.rules ul{padding-left:20px;margin:14px 0 0}.rules li{margin-bottom:8px}.rules p{margin:14px 0 20px}
+@media(max-width:760px){.chal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-page="challenge">
+  <section class="band chal">
+    <div><h1>January challenge: hold up a phone</h1><p>Design a stand that keeps a phone upright on a desk. It can look however you want.</p></div>
+    <div id="chalPart" style="--part:#3f66ff;--side:#1a37a8"></div>
+  </section>
+  <section class="band rules">
+    <div><h2>What it needs</h2><ul><li>One solid part, with no pieces to glue</li><li>A slot at least 12 mm wide, so a phone in a case fits</li><li>A base wide enough that it won't tip over</li><li>Something about it that's yours</li></ul></div>
+    <div><h2>Send it in</h2><p>Share a screenshot of your model and your first name. If you're under 18, ask a parent before we post it.</p><div data-submit></div></div>
+  </section>
+</div>
+
+<!-- GALLERY -->
+<style>
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px;margin-top:32px}
+.shelf figure{margin:0}.shelf figure>div{background:var(--tint);padding:22px;border-radius:4px;aspect-ratio:4/3;display:grid;align-items:center}
+.shelf figcaption{margin-top:10px}.shelf .open>div{background:none;border:2px dashed var(--line);text-align:center;color:var(--soft)}.shelf .open p{margin:auto}
+</style>
+<div data-page="gallery">
+  <section class="band">
+    <div class="head"><h1>Gallery</h1><p>Designs from people learning here. We're just getting started, so there's plenty of room.</p></div>
+    <div class="shelf" id="shelf"></div>
+    <div style="margin-top:36px" data-submit></div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start}.about p+p,.about h2+p{margin-top:14px}.about h1+p{margin-top:18px;font-size:20px}
+.about h2{margin-top:40px}@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-page="about">
+  <section class="band about">
+    <div>
+      <h1>About First Extrude</h1>
+      <p>First Extrude is a student-run project that teaches 3D design for free.</p>
+      <p>CAD can look scary when you open it for the first time, with dozens of buttons and no hint about which one to press. These lessons use a few tools at a time, and you finish each one with something you made.</p>
+      <h2>For teachers and robotics coaches</h2>
+      <p>Use the lessons with your class or team however you like. They're free, and they work at each student's own pace.</p>
+      <h2>Sharing student work</h2>
+      <p>We post first names only, never faces or schools. We ask for a parent's permission if the designer is under 18, and we'll take a design down whenever you ask.</p>
+      <h2>Get in touch</h2>
+      <div data-contact style="margin-top:14px"></div>
+    </div>
+    <div class="fig" id="aboutPart"></div>
+  </section>
+</div>
+</main>
+
+<style>footer{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:15px}</style>
+<footer class="band" style="padding-block:28px"><b>First Extrude</b><p>An independent student project, not affiliated with Onshape or PTC.</p></footer>
+
+<script>
+{
+/* ---------- EDIT THIS PART ---------- */
+const instagram = "";   // your handle without the @
+const formLink  = "";   // your Google Form link, for design submissions
+const email     = "";   // a project email, not your personal one
+
+const lessons = [
+  {title:"Name keychain", about:"Sketch, dimension, extrude, fillet, text", art:"keychain", link:"#keychain"},
+  {title:"Phone stand",   about:"Lines, angles and drawing from the side",  art:"stand"},
+  {title:"Pencil holder", about:"Shell and patterns",                       art:"cup"},
+  {title:"Box with a lid",about:"Two parts that fit together",              art:"box"},
+  {title:"Your own design",about:"Plan, sketch and model something you need",art:"own"}
+];
+/* ------------------------------------ */
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+// Rounded rectangle and circle as path text (units are mm)
+const rect = (x,y,w,h,r=0) => `M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const circle = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
+const path = d => `<path fill-rule="evenodd" d="${d}"/>`;
+
+// Draws shapes pulled up from z0 to z1 by stacking thin slices
+function iso(w, d, h, parts, label) {
+  const at = (z, fill, s, more="") => `<g transform="matrix(.94 -.3 .5 .55 0 ${-z})" fill="${fill}" ${more}>${s}</g>`;
+  let out = "";
+  for (const {s, z0=0, z1, flat} of parts) {
+    if (!z0) out += `<g transform="translate(2.5 1.6)">${at(0, "#00104030", s)}</g>`;
+    for (let z = z0; z < z1; z += .12) out += at(z, `color-mix(in srgb,var(--side),#000 ${Math.round(22*(1-z/(h||1)))}%)`, s);
+    out += flat ? at(z1, "none", s, 'stroke="currentColor" stroke-width=".4" stroke-dasharray="1.6 1.2"')
+                : at(z1, "var(--part)", s, 'stroke="#ffb27a" stroke-width=".18"');
+  }
+  return `<svg role="img" aria-label="${label}" viewBox="-2 ${-.3*w-h-2} ${.94*w+.5*d+7} ${.3*w+.55*d+h+6}">${out}</svg>`;
+}
+
+const plate = (r=5) => path(rect(0,0,60,20,r) + circle(6,10,2.5));
+const word = n => { const len = Math.min(43, n.length*8); return `<text x="${34-len/2+0}" y="14.2" font-family="Barlow,sans-serif" font-weight="700" font-size="12" textLength="${len}" lengthAdjust="spacingAndGlyphs">${esc(n)}</text>`; };
+const keychain = (n, t, max=t+1) => iso(60, 20, max, t ? [{s:plate(), z1:t}, ...(n ? [{s:word(n), z0:t, z1:t+1.2}] : [])] : [{s:plate(), z1:0, flat:1}, ...(n ? [{s:word(n), z0:.01, z1:.01, flat:1}] : [])], "Keychain shown in 3D");
+
+const art = {
+  keychain: () => keychain("Maya", 3),
+  stand: () => iso(50, 40, 22, [{s:path("M0 40H50V24H44V34H22L10 0H3L14 34H0z"), z1:22}], "Phone stand lying on its side"),
+  cup: () => iso(28, 28, 32, [{s:path(rect(3,3,22,22,3)), z1:1}, {s:path(rect(0,0,28,28,6)+rect(3,3,22,22,3)), z1:32}], "Square pencil holder"),
+  box: () => iso(70, 28, 14, [{s:path(rect(2,2,30,24,1)), z1:1}, {s:path(rect(0,0,34,28,2)+rect(2,2,30,24,1)), z1:14}, {s:path(rect(42,0,34,28,2)), z1:2}], "Open box beside its lid"),
+  own: () => iso(40, 28, 10, [{s:path(rect(0,0,40,28,2)), z1:0, flat:1}], "Empty dashed sketch")
+};
+
+// Flat sketch drawings with dimensions
+const flat = (hole) => `<svg role="img" aria-label="Sketch, 60 by 20 millimeters${hole ? ", with a 5 millimeter hole" : ""}" viewBox="-13 -10 80 44"><rect class="sk" width="60" height="20"/>` +
+  (hole ? `<circle class="sk" cx="6" cy="10" r="2.5"/><path class="dim" d="M0 -1V-6M6 7V-6M0 -4.5H6M-1 10H-6M-1 20H-6M-4.5 10V20M8 8.6 14 5.5H16"/><text class="dimt" x="3" y="-7">6</text><text class="dimt" x="-9" y="16.2">10</text><text class="dimt" x="24" y="6.6">5 across</text>`
+        : `<path class="dim" d="M0 21V27M60 21V27M0 25.5H60M-1 0H-6M-1 20H-6M-4.5 0V20"/><text class="dimt" x="30" y="30.5">60</text><text class="dimt" x="-9" y="11.2">20</text><circle cx="0" cy="20" r="1" fill="#e2590a"/><text class="dimt" x="8.5" y="18" style="fill:var(--ink)">origin</text>`) + `</svg>`;
+
+$("f1").innerHTML = flat(false);
+$("f2").innerHTML = flat(true);
+$("f3").innerHTML = iso(60, 20, 4, [{s:plate(0), z1:3}], "Plate with square corners");
+$("f4").innerHTML = iso(60, 20, 4, [{s:plate(), z1:3}], "Plate with round corners");
+$("f5").innerHTML = keychain("Maya", 3);
+$("howPart").innerHTML = art.cup().replace("<svg", '<svg style="max-width:300px;margin:auto"');
+$("chalPart").innerHTML = art.stand();
+$("aboutPart").innerHTML = art.box();
+$("list").innerHTML = lessons.map(l => `<li><div>${art[l.art]()}</div><div><h2>${l.title}</h2><p>${l.about}</p></div>${l.link ? `<a class="btn" href="${l.link}">Start</a>` : `<span class="soon">Coming soon</span>`}</li>`).join("");
+$("shelf").innerHTML = `<figure><div>${art.keychain()}</div><figcaption>Our example from the keychain lesson</figcaption></figure>` + `<figure class="open"><div><p>Your design here</p></div></figure>`.repeat(2);
+
+const out = (url, text) => `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+const insta = instagram && out("https://www.instagram.com/" + instagram, "Follow @" + esc(instagram));
+document.querySelectorAll("[data-submit]").forEach(e => e.innerHTML = formLink ? out(formLink, "Submit your design") : "<p><b>Submissions open soon.</b> Save a screenshot for now.</p>");
+document.querySelector("[data-contact]").innerHTML = (email ? `<p>${esc(email)}</p>` : "") + (insta ? `<p>${insta}</p>` : "") || "<p>Contact details are coming soon.</p>";
+
+// Type-your-name keychain
+const draw = () => {
+  const t = +$("thick").value;
+  $("thickOut").textContent = t ? t + " mm" : "flat sketch";
+  $("heroPart").innerHTML = keychain($("name").value.trim(), t, 14);
+  try { localStorage.setItem("fe-name", $("name").value); } catch {}
+};
+try { $("name").value = localStorage.getItem("fe-name") ?? "Maya"; } catch {}
+$("name").addEventListener("input", draw);
+$("thick").addEventListener("input", draw);
+draw();
+
+// Shows the page named in the address, like #lessons
+const show = () => {
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const page = pages.find(p => p.dataset.page === location.hash.slice(1)) || pages[0];
+  pages.forEach(p => p.classList.toggle("on", p === page));
+  const tab = page.dataset.page === "keychain" ? "lessons" : page.dataset.page;
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", show);
+show();
+}
+</script>
+</body>
+</html>
